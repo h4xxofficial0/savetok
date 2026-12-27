@@ -3,82 +3,98 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Unduh video TikTok tanpa watermark</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&display=swap">
+<title>SaveTok: unduh video TikTok tanpa watermark</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:#2f27ce;--fg:#fff;--box:#fff;--ink:#17134f;--pop:#ffd43b;--dim:#2119a3}
-@media(prefers-color-scheme:dark){:root{--bg:#161248;--box:#262170;--ink:#fff;--dim:#0f0c36}}
-*{box-sizing:border-box;margin:0}
-body{min-height:100vh;background:var(--bg);color:var(--fg);font:16px/1.5 "Bricolage Grotesque",system-ui,sans-serif;padding:max(32px,env(safe-area-inset-top)) 20px 40px}
-main{max-width:920px;margin:auto;display:grid;gap:32px}
-h1{font-size:clamp(2.6rem,11vw,4.6rem);font-weight:800;line-height:.95;letter-spacing:-.03em;margin-bottom:16px}
-.panel{background:var(--box);color:var(--ink);border-radius:28px;padding:12px;margin-top:24px}
-.row{display:flex;gap:8px}
-input{flex:1;min-width:0;font:inherit;background:none;color:inherit;border:0;padding:14px 12px}
-button,.save{font:inherit;font-weight:800;border:0;border-radius:18px;padding:14px 18px;cursor:pointer}
-#paste{background:none;color:inherit;text-decoration:underline}
-#btn,.save{display:block;width:100%;background:var(--pop);color:#17134f;font-size:1.15rem;text-align:center;text-decoration:none;margin-top:8px;transition:transform .1s}
-#btn:active,.save:active{transform:scale(.97)}
+:root{color-scheme:light dark;--bg:#f3f0ff;--card:#fff;--fg:#1c1340;--mute:#655c8a;--line:#ddd6fb;--ac:#6235f5}
+@media(prefers-color-scheme:dark){:root{--bg:#100b26;--card:#1c1540;--fg:#f4f1ff;--mute:#aaa1d4;--line:#352b69;--ac:#8b66ff}}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{min-height:100vh;background:radial-gradient(90% 45% at 50% 0,color-mix(in srgb,var(--ac) 28%,transparent),transparent),var(--bg);color:var(--fg);font:16px/1.5 Outfit,system-ui,sans-serif;padding:max(28px,env(safe-area-inset-top)) 18px 40px}
+main{max-width:460px;margin:auto;text-align:center}
+.logo{font-weight:800;font-size:1.25rem;color:var(--ac)}
+h1{font-size:clamp(2.1rem,9vw,3rem);font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:36px 0 10px}
+.sub{color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:14px;margin-top:24px;box-shadow:0 20px 40px -24px var(--ac)}
+.field{display:flex;gap:8px;border:2px solid var(--line);border-radius:16px;padding:4px 4px 4px 14px}
+.field:focus-within{border-color:var(--ac)}
+input{flex:1;min-width:0;border:0;outline:0;background:none;color:inherit;font:inherit;padding:10px 0}
+button,.dl{font:inherit;font-weight:600;border:0;border-radius:14px;cursor:pointer}
+#paste{background:var(--line);color:var(--fg);padding:0 16px}
+#btn{width:100%;margin-top:10px;padding:15px;background:var(--ac);color:#fff;font-size:1.1rem;font-weight:800}
 #btn:disabled{opacity:.6}
-:focus-visible{outline:3px solid var(--pop);outline-offset:2px}
-#status{min-height:1.5em;margin-top:14px;font-weight:800}
-.stage{width:min(260px,100%);aspect-ratio:9/16;margin:auto;border-radius:36px;background:var(--dim);border:8px solid #fff;box-shadow:14px 14px 0 var(--pop);overflow:hidden;display:grid;place-items:center;text-align:center;padding:0;rotate:3deg}
-.stage span{padding:24px}
-.stage video{width:100%;height:100%;object-fit:cover}
-.stage.ready{rotate:0deg;transition:rotate .4s}
-.busy span{animation:blink 1s infinite alternate}
-@keyframes blink{to{opacity:.3}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media(min-width:760px){main{grid-template-columns:1fr 260px;align-items:center;gap:72px;min-height:80vh}}
+#status{min-height:24px;margin-top:14px;color:var(--mute)}
+.top{display:flex;gap:14px;text-align:left;margin-bottom:14px}
+#cover{width:96px;aspect-ratio:3/4;object-fit:cover;border-radius:14px;background:var(--line);flex:none}
+#title{font-weight:600;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+#author{color:var(--mute);margin-top:4px}
+.dl{display:flex;justify-content:space-between;padding:15px 16px;margin-top:8px;text-decoration:none;color:var(--fg);border:2px solid var(--line)}
+.dl span{color:var(--mute);font-weight:400}
+.dl.main{background:var(--ac);border-color:var(--ac);color:#fff}
+.dl.main span{color:#fff}
+button:focus-visible,.dl:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+footer{margin-top:32px;font-size:.85rem;color:var(--mute)}
 </style>
 </head>
 <body>
 <main>
-  <section>
-    <h1>Video TikTok, bersih tanpa watermark.</h1>
-    <p>Salin link videonya, tempel di sini, lalu simpan.</p>
-    <div class="panel">
-      <div class="row">
-        <input id="url" type="url" placeholder="Link TikTok" aria-label="Link TikTok">
-        <button id="paste" type="button">Tempel</button>
-      </div>
-      <button id="btn" type="button">Ambil video</button>
+  <div class="logo">SaveTok</div>
+  <h1>Unduh TikTok tanpa watermark</h1>
+  <p class="sub">Tempel link, pilih format, selesai.</p>
+  <div class="card">
+    <div class="field">
+      <input id="url" type="url" placeholder="Link TikTok" aria-label="Link TikTok">
+      <button id="paste" type="button">Tempel</button>
     </div>
-    <p id="status" role="status"></p>
-    <div id="save"></div>
-  </section>
-  <div class="stage" id="stage"><span>Video lu muncul di sini</span></div>
+    <button id="btn" type="button">Cari video</button>
+  </div>
+  <p id="status" role="status"></p>
+  <div class="card" id="result" hidden>
+    <div class="top">
+      <img id="cover" alt="" referrerpolicy="no-referrer">
+      <div><p id="title"></p><p id="author"></p></div>
+    </div>
+    <div id="list"></div>
+  </div>
+  <footer>Unduh hanya video milik sendiri atau yang sudah diizinkan kreatornya.</footer>
 </main>
 <script>
 const $ = (id) => document.getElementById(id);
-let blobUrl;
 $("paste").onclick = async () => {
   try { $("url").value = await navigator.clipboard.readText(); }
-  catch { $("status").textContent = "Tempel manual: tahan kolom link."; $("url").focus(); }
+  catch { $("status").textContent = "Tahan kolom link untuk menempel."; $("url").focus(); }
 };
 $("url").onkeydown = (e) => { if (e.key === "Enter" && !$("btn").disabled) $("btn").click(); };
 $("btn").onclick = async () => {
   const url = $("url").value.match(/https:\/\/\S+/)?.[0];
   if (!url) return ($("status").textContent = "Isi link TikTok dulu.");
+  const api = "/api/tiktok?url=" + encodeURIComponent(url);
   $("btn").disabled = true;
-  $("status").textContent = "";
-  $("save").replaceChildren();
-  $("stage").className = "stage busy";
-  $("stage").innerHTML = "<span>Mengambil video…</span>";
+  $("result").hidden = true;
+  $("status").textContent = "Mencari video…";
   try {
-    const res = await fetch("/api/tiktok?url=" + encodeURIComponent(url));
-    if (!res.ok) throw new Error(await res.text());
-    if (blobUrl) URL.revokeObjectURL(blobUrl);
-    blobUrl = URL.createObjectURL(await res.blob());
-    const video = Object.assign(document.createElement("video"), { src: blobUrl, controls: true, playsInline: true });
-    $("stage").replaceChildren(video);
-    $("stage").className = "stage ready";
-    const a = Object.assign(document.createElement("a"), { href: blobUrl, download: "tiktok.mp4", className: "save", textContent: "Simpan video" });
-    $("save").replaceChildren(a);
-    $("status").textContent = "Video siap.";
+    const res = await fetch(api);
+    if (!res.ok) throw new Error(res.status === 404 ? "Video tidak ketemu (privat, dihapus, atau slide foto)." : "Gagal mengambil video. Coba lagi.");
+    const v = await res.json();
+    $("cover").src = v.cover;
+    $("title").textContent = v.title;
+    $("author").textContent = v.author ? "@" + v.author : "";
+    const options = [];
+    if (v.hd) options.push(["hd", "Video HD", [v.hd.res && v.hd.res + "p", v.hd.size && (v.hd.size / 1048576).toFixed(1) + " MB"].filter(Boolean).join(", ")]);
+    options.push(["sd", "Video tanpa watermark", "MP4"]);
+    if (v.audio) options.push(["audio", "Audio saja", "MP3/M4A"]);
+    $("list").replaceChildren(...options.map(([type, label, info], i) => {
+      const a = document.createElement("a");
+      a.className = i ? "dl" : "dl main";
+      a.href = api + "&type=" + type;
+      a.download = "";
+      a.append(label, Object.assign(document.createElement("span"), { textContent: info }));
+      a.onclick = () => ($("status").textContent = "Unduhan dimulai, tunggu sebentar.");
+      return a;
+    }));
+    $("result").hidden = false;
+    $("status").textContent = "";
   } catch (e) {
-    $("stage").className = "stage";
-    $("stage").innerHTML = "<span>Belum berhasil</span>";
     $("status").textContent = e.message;
   }
   $("btn").disabled = false;
